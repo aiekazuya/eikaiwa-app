@@ -88,7 +88,7 @@
   },
   {
     "id": "q04",
-    "image": "images/q04.svg",
+    "image": "images/q04.jpg",
     "image_alt": "昨日サッカーをしている人のイラスト",
     "instruction": "これを自分に当てはめて言ってみよう（過去形）",
     "question": "What did you do yesterday?",
@@ -116,7 +116,7 @@
   },
   {
     "id": "q05",
-    "image": "images/q05.svg",
+    "image": "images/q05.jpg",
     "image_alt": "夜に夕食を作っている人のイラスト",
     "instruction": "これを自分に当てはめて言ってみよう（過去形）",
     "question": "What did you do last night?",
