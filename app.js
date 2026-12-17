@@ -71,6 +71,85 @@
     $('hintbtn').hidden = hintLv >= 3 || !$('model').hidden;
     $('hintbtn').textContent = hintLabels[hintLv] || '';
   }
+  // ---- 目安チェック：ブラウザの音声認識 ＋ 問題ごとの必須キーワード ----
+  // 録音とは別に動かす（Androidの一部機種は録音と音声認識を同時に使えないため）
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let recog = null;
+  const norm = t => ' ' + t.toLowerCase().replace(/[-‐]/g, ' ').replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  function scoreText(text, keywords) {
+    const t = norm(text);
+    return keywords.map(alts => alts.some(a => t.includes(norm(a))));
+  }
+  const verdicts = [
+    { min: 1, face: '😊', say: 'ばっちり！ 大事な言葉が全部言えています' },
+    { min: 0.5, face: '💪', say: 'あと一歩！ 足りない言葉をヒントで確認しよう' },
+    { min: 0, face: '🤔', say: 'お手本を聞いて、まねしてもう一回！' }
+  ];
+  function showResult(text, hits) {
+    const it = items[idx];
+    const rate = hits.length ? hits.filter(Boolean).length / hits.length : 0;
+    const v = verdicts.find(x => rate >= x.min);
+    $('face').textContent = v.face;
+    $('say').textContent = v.say;
+    $('heard').textContent = text ? `聞き取れた英語：${text}` : '';
+    $('kws').innerHTML = '';
+    it.keywords.forEach((alts, i) => {
+      const s = document.createElement('span');
+      s.textContent = (hits[i] ? '✓ ' : '') + alts[0];
+      if (hits[i]) s.className = 'hit';
+      $('kws').appendChild(s);
+    });
+    $('result').hidden = false;
+  }
+  function judgeMsg(text) {
+    $('face').textContent = '🎧';
+    $('say').textContent = text;
+    $('heard').textContent = '';
+    $('kws').innerHTML = '';
+    $('result').hidden = false;
+  }
+  function startJudge() {
+    const it = items[idx];
+    if (recorder) return;
+    player.pause();
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    recog = new SR();
+    recog.lang = 'en-US';
+    recog.interimResults = false;
+    recog.maxAlternatives = 3;
+    let got = false;
+    recog.onresult = e => {
+      got = true;
+      // 候補の中で一番キーワードが多く入っているものを採用
+      let best = null;
+      for (const alt of e.results[0]) {
+        const hits = scoreText(alt.transcript, it.keywords);
+        const n = hits.filter(Boolean).length;
+        if (!best || n > best.n) best = { text: alt.transcript, hits, n };
+      }
+      showResult(best.text, best.hits);
+    };
+    recog.onerror = e => {
+      got = true;
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') judgeMsg('マイク（音声認識）が許可されていません。録音のときと同じ手順で許可してください。');
+      else if (e.error === 'no-speech') judgeMsg('声が聞こえませんでした。ボタンを押してから、はっきり言ってみよう。');
+      else if (e.error === 'network') judgeMsg('通信がうまくいきませんでした。電波の良い場所でもう一度。');
+      else judgeMsg('うまく聞き取れませんでした。もう一度ためしてみよう。');
+    };
+    recog.onend = () => {
+      recog = null;
+      setJudgeUi(false);
+      if (!got) judgeMsg('声が聞こえませんでした。もう一度ためしてみよう。');
+    };
+    try { recog.start(); } catch (e) { recog = null; return; }
+    setJudgeUi(true);
+  }
+  function setJudgeUi(live) {
+    $('judgebtn').classList.toggle('live', live);
+    $('judgebtn').textContent = live ? '聞いています…（言い終わると止まります）' : '🎯 言って目安をチェック';
+    $('rec').disabled = live;
+  }
+
   function renderCheck() {
     $('ok').classList.toggle('sel', checks[idx] === 'ok');
     $('more').classList.toggle('sel', checks[idx] === 'more');
@@ -101,6 +180,9 @@
     $('mine').disabled = true;
     hintLv = 0;
     renderHints();
+    if (recog) recog.abort();
+    $('judge').hidden = !(SR && it.keywords && it.keywords.length);
+    $('result').hidden = true;
     renderCheck();
     renderStats();
     $('next').textContent = idx === items.length - 1 ? '終わる' : '次へ';
@@ -204,7 +286,7 @@
   }
 
   $('rec').addEventListener('click', async () => {
-    if (busy) return; // 連打防止
+    if (busy || recog) return; // 連打防止・目安チェック中は録音しない
     busy = true;
     try {
       if (recorder) stopRec(); else await startRec();
@@ -228,6 +310,11 @@
   $('hintbtn').addEventListener('click', () => {
     hintLv = Math.min(3, hintLv + 1);
     renderHints();
+  });
+
+  $('judgebtn').addEventListener('click', () => {
+    if (recog) { recog.stop(); return; }
+    startJudge();
   });
 
   ['ok', 'more'].forEach(v => $(v).addEventListener('click', () => {

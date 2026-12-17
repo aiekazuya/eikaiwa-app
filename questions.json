@@ -3,30 +3,87 @@
     "id": "q01",
     "question": "What did you do last weekend?",
     "question_ja": "先週末は何をしましたか？",
-    "hint_words": ["worked（働いた）", "part-time job（アルバイト）", "last weekend（先週末）"],
+    "hint_words": [
+      "worked（働いた）",
+      "part-time job（アルバイト）",
+      "last weekend（先週末）"
+    ],
     "hint_blank": "I ______ at my ______ job last weekend.",
     "answer": "I worked at my part-time job last weekend.",
     "answer_ja": "先週末はアルバイトをしました。",
+    "keywords": [
+      [
+        "worked",
+        "work"
+      ],
+      [
+        "part-time",
+        "part time",
+        "parttime"
+      ],
+      [
+        "job"
+      ],
+      [
+        "weekend"
+      ]
+    ],
     "audio": "audio/q01.mp3"
   },
   {
     "id": "q02",
     "question": "What do you like to do in your free time?",
     "question_ja": "ひまなときは何をするのが好きですか？",
-    "hint_words": ["like to ～（～するのが好き）", "listen to music（音楽を聴く）", "free time（ひまな時間）"],
+    "hint_words": [
+      "like to ～（～するのが好き）",
+      "listen to music（音楽を聴く）",
+      "free time（ひまな時間）"
+    ],
     "hint_blank": "I like to ______ to ______ in my free time.",
     "answer": "I like to listen to music in my free time.",
     "answer_ja": "ひまなときは音楽を聴くのが好きです。",
+    "keywords": [
+      [
+        "like"
+      ],
+      [
+        "listen"
+      ],
+      [
+        "music"
+      ],
+      [
+        "free time"
+      ]
+    ],
     "audio": "audio/q02.mp3"
   },
   {
     "id": "q03",
     "question": "What time do you usually get up?",
     "question_ja": "ふだん何時に起きますか？",
-    "hint_words": ["usually（ふだん）", "get up（起きる）", "at seven（7時に）"],
+    "hint_words": [
+      "usually（ふだん）",
+      "get up（起きる）",
+      "at seven（7時に）"
+    ],
     "hint_blank": "I ______ get up ______ seven.",
     "answer": "I usually get up at seven.",
     "answer_ja": "ふだんは7時に起きます。",
+    "keywords": [
+      [
+        "usually"
+      ],
+      [
+        "get up",
+        "wake up",
+        "got up"
+      ],
+      [
+        "seven",
+        "7"
+      ]
+    ],
     "audio": "audio/q03.mp3"
   }
 ]

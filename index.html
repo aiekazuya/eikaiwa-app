@@ -51,6 +51,17 @@ button:disabled{opacity:.35;cursor:default}
 .check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .check button{min-height:48px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font-weight:800}
 .check button.sel{border-color:var(--teal);background:var(--teal);color:#fff}
+.judge{display:flex;flex-direction:column;gap:8px}
+.judgebtn{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);font-weight:800;font-size:14px}
+.judgebtn.live{background:var(--rec);color:#fff}
+.result{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:14px;background:var(--card)}
+.result .face{font-size:36px;line-height:1}
+.result p{margin:0}
+.result .say{font-weight:800}
+.result .heard{color:var(--sub);font-size:14px;margin-top:4px}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kws span{font:700 13px Inter,system-ui,sans-serif;padding:3px 10px;border-radius:999px;border:2px solid var(--line);color:var(--sub)}
+.kws span.hit{border-color:var(--teal);color:var(--teal)}
 .done{text-align:center;padding:40px 0}
 .done .big{font:700 44px Inter,system-ui,sans-serif;color:var(--teal);margin:8px 0}
 .done h2{font-size:30px;margin:0 0 8px}
@@ -75,6 +86,17 @@ button:disabled{opacity:.35;cursor:default}
     <section class="hintbox" id="hintbox">
       <div id="hints" class="hintbox"></div>
       <button class="hintbtn" id="hintbtn">ヒントを見る</button>
+    </section>
+    <section class="judge" id="judge" hidden>
+      <button class="judgebtn" id="judgebtn">🎯 言って目安をチェック</button>
+      <div class="result" id="result" hidden>
+        <span class="face" id="face"></span>
+        <div>
+          <p class="say" id="say"></p>
+          <p class="heard" id="heard"></p>
+          <div class="kws" id="kws"></div>
+        </div>
+      </div>
     </section>
     <section class="model" id="model" hidden>
       <p class="label">お手本</p>
