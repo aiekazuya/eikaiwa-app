@@ -1,0 +1,26 @@
+[
+  {
+    "id": "q01",
+    "question": "What did you do last weekend?",
+    "question_ja": "先週末は何をしましたか？",
+    "answer": "I worked at my part-time job last weekend.",
+    "answer_ja": "先週末はアルバイトをしました。",
+    "audio": "audio/q01.mp3"
+  },
+  {
+    "id": "q02",
+    "question": "What do you like to do in your free time?",
+    "question_ja": "ひまなときは何をするのが好きですか？",
+    "answer": "I like to listen to music in my free time.",
+    "answer_ja": "ひまなときは音楽を聴くのが好きです。",
+    "audio": "audio/q02.mp3"
+  },
+  {
+    "id": "q03",
+    "question": "What time do you usually get up?",
+    "question_ja": "ふだん何時に起きますか？",
+    "answer": "I usually get up at seven.",
+    "answer_ja": "ふだんは7時に起きます。",
+    "audio": "audio/q03.mp3"
+  }
+]
