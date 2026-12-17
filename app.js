@@ -10,6 +10,71 @@
   let timer = null;
   let busy = false;
   const player = new Audio();
+  let hintLv = 0;
+  let checks = []; // このセットの自己チェック（'ok' / 'more'）
+
+  // ---- 記録（スマホ本体の localStorage に保存。外部には送らない） ----
+  const KEY = 'eikaiwa.v1';
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
+  }
+  function save(d) {
+    try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* 保存できない端末でも練習は続けられる */ }
+  }
+  function dayKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function streakOf(days) {
+    const d = new Date();
+    if (!days[dayKey(d)]) d.setDate(d.getDate() - 1); // 今日まだでも昨日までの連続は数える
+    let n = 0;
+    while (days[dayKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function addPractice(id, result) {
+    const d = load();
+    d.days = d.days || {};
+    d.results = d.results || {};
+    const k = dayKey(new Date());
+    d.days[k] = (d.days[k] || 0) + 1;
+    if (result) d.results[id] = result;
+    save(d);
+  }
+  function renderStats() {
+    const d = load();
+    const days = d.days || {};
+    $('stats').innerHTML = `今日 <b>${days[dayKey(new Date())] || 0}</b>問　連続 <b>${streakOf(days)}</b>日`;
+  }
+
+  // ---- 段階ヒント：語彙 → 穴埋め → 答え ----
+  const hintLabels = ['ヒントを見る', '穴埋めを見る', '答えを見る'];
+  function renderHints() {
+    const it = items[idx];
+    const box = $('hints');
+    box.innerHTML = '';
+    if (hintLv >= 1 && it.hint_words) {
+      const p = document.createElement('p');
+      p.className = 'hint words';
+      it.hint_words.forEach(w => { const s = document.createElement('span'); s.textContent = w; p.appendChild(s); });
+      box.appendChild(p);
+    }
+    if (hintLv >= 2 && it.hint_blank) {
+      const p = document.createElement('p');
+      p.className = 'hint blank';
+      p.textContent = it.hint_blank;
+      box.appendChild(p);
+    }
+    if (hintLv >= 3) $('model').hidden = false;
+    // ヒントが無い段階は飛ばす
+    const has = [true, !!it.hint_words, !!it.hint_blank, true];
+    while (hintLv < 3 && !has[hintLv + 1]) hintLv++;
+    $('hintbtn').hidden = hintLv >= 3 || !$('model').hidden;
+    $('hintbtn').textContent = hintLabels[hintLv] || '';
+  }
+  function renderCheck() {
+    $('ok').classList.toggle('sel', checks[idx] === 'ok');
+    $('more').classList.toggle('sel', checks[idx] === 'more');
+  }
 
   const icons = {
     mic: '<path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/>',
@@ -34,6 +99,10 @@
     $('ansja').textContent = it.answer_ja || '';
     $('model').hidden = true;
     $('mine').disabled = true;
+    hintLv = 0;
+    renderHints();
+    renderCheck();
+    renderStats();
     $('next').textContent = idx === items.length - 1 ? '終わる' : '次へ';
     $('dots').innerHTML = items.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('');
     if (myUrl) { URL.revokeObjectURL(myUrl); myUrl = null; }
@@ -85,6 +154,7 @@
       recorder = null;
       $('mine').disabled = false;
       $('model').hidden = false;
+      $('hintbtn').hidden = true;
       setStatus('自分の声とお手本を聞きくらべよう');
       setRecUi(false);
     };
@@ -150,12 +220,25 @@
   $('hear').addEventListener('click', () => {
     const it = items[idx];
     $('model').hidden = false;
+    $('hintbtn').hidden = true;
     if (!it.audio) { speakFallback(it.answer); return; }
     play(it.audio).catch(() => speakFallback(it.answer));
   });
 
+  $('hintbtn').addEventListener('click', () => {
+    hintLv = Math.min(3, hintLv + 1);
+    renderHints();
+  });
+
+  ['ok', 'more'].forEach(v => $(v).addEventListener('click', () => {
+    checks[idx] = v;
+    renderCheck();
+  }));
+
   $('next').addEventListener('click', () => {
     player.pause();
+    addPractice(items[idx].id, checks[idx]);
+    renderStats();
     if (idx < items.length - 1) {
       idx++;
       render();
@@ -163,11 +246,15 @@
       $('main').hidden = true;
       $('foot').hidden = true;
       $('done').hidden = false;
+      const ok = checks.filter(c => c === 'ok').length;
+      $('sum').textContent = `${items.length}問中 ${ok}問「言えた！」`;
+      $('streak').textContent = streakOf(load().days || {});
     }
   });
 
   $('again').addEventListener('click', () => {
     idx = 0;
+    checks = [];
     $('main').hidden = false;
     $('foot').hidden = false;
     $('done').hidden = true;

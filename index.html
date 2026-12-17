@@ -40,7 +40,19 @@ button:disabled{opacity:.35;cursor:default}
 .rec.live{animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 14px rgb(232 69 60/.15)}}
 .next{margin-top:14px;width:100%;min-height:56px;border-radius:16px;background:var(--teal);color:#fff;font-weight:800;font-size:17px}
-.done{text-align:center}
+.stats{display:flex;gap:8px;font-size:13px;color:var(--sub)}
+.stats b{color:var(--ink);font:700 15px Inter,system-ui,sans-serif}
+.hintbox{display:flex;flex-direction:column;gap:8px}
+.hintbtn{align-self:flex-start;min-height:44px;padding:0 16px;border-radius:999px;background:transparent;border:2px solid var(--teal);color:var(--teal);font-weight:800;font-size:14px}
+.hint{margin:0;padding:10px 14px;border-radius:12px;background:var(--card);font-size:15px}
+.hint.words{display:flex;flex-wrap:wrap;gap:6px;background:none;padding:0}
+.hint.words span{background:var(--card);border-radius:999px;padding:4px 12px}
+.hint.blank{font:700 18px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.check button{min-height:48px;border-radius:12px;background:var(--bg);border:2px solid var(--line);font-weight:800}
+.check button.sel{border-color:var(--teal);background:var(--teal);color:#fff}
+.done{text-align:center;padding:40px 0}
+.done .big{font:700 44px Inter,system-ui,sans-serif;color:var(--teal);margin:8px 0}
 .done h2{font-size:30px;margin:0 0 8px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.rec.live{animation:none}}
@@ -50,7 +62,7 @@ button:disabled{opacity:.35;cursor:default}
 <div class="app">
   <header>
     <h1>英会話トレーニング</h1>
-    <div class="dots" id="dots" aria-label="進み具合"></div>
+    <div class="stats" id="stats" aria-label="記録"></div>
   </header>
 
   <main id="main">
@@ -58,18 +70,29 @@ button:disabled{opacity:.35;cursor:default}
       <p class="label">質問に英語で答えてみよう</p>
       <p class="q" id="q">読み込み中…</p>
       <p class="ja" id="qja"></p>
+      <div class="dots" id="dots" aria-label="進み具合" style="margin-top:12px"></div>
+    </section>
+    <section class="hintbox" id="hintbox">
+      <div id="hints" class="hintbox"></div>
+      <button class="hintbtn" id="hintbtn">ヒントを見る</button>
     </section>
     <section class="model" id="model" hidden>
       <p class="label">お手本</p>
       <p class="en" id="ans"></p>
       <p class="ja" id="ansja"></p>
+      <div class="check" role="group" aria-label="自己チェック">
+        <button id="ok">言えた！</button>
+        <button id="more">もう少し</button>
+      </div>
     </section>
     <p class="msg" id="msg" hidden></p>
   </main>
 
   <section class="done" id="done" hidden>
     <h2>おつかれさま！</h2>
-    <p>今日のセットはこれで終わりです。</p>
+    <p id="sum"></p>
+    <p class="big" id="streak"></p>
+    <p id="streakLabel">日連続で練習中</p>
     <button class="next" id="again">もう一度やる</button>
   </section>
 
