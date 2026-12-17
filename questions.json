@@ -85,5 +85,61 @@
       ]
     ],
     "audio": "audio/q03.mp3"
+  },
+  {
+    "id": "q04",
+    "image": "images/q04.svg",
+    "image_alt": "昨日サッカーをしている人のイラスト",
+    "instruction": "これを自分に当てはめて言ってみよう（過去形）",
+    "question": "What did you do yesterday?",
+    "question_ja": "昨日は何をしましたか？",
+    "hint_words": [
+      "played（〜をした）",
+      "soccer（サッカー）",
+      "yesterday（昨日）"
+    ],
+    "hint_blank": "I ______ soccer ______.",
+    "answer": "I played soccer yesterday.",
+    "answer_ja": "昨日はサッカーをしました。",
+    "keywords": [
+      [
+        "played"
+      ],
+      [
+        "soccer"
+      ],
+      [
+        "yesterday"
+      ]
+    ],
+    "audio": "audio/q04.mp3"
+  },
+  {
+    "id": "q05",
+    "image": "images/q05.svg",
+    "image_alt": "夜に夕食を作っている人のイラスト",
+    "instruction": "これを自分に当てはめて言ってみよう（過去形）",
+    "question": "What did you do last night?",
+    "question_ja": "昨夜は何をしましたか？",
+    "hint_words": [
+      "cooked（料理した）",
+      "dinner（夕食）",
+      "last night（昨夜）"
+    ],
+    "hint_blank": "I ______ dinner last ______.",
+    "answer": "I cooked dinner last night.",
+    "answer_ja": "昨夜は夕食を作りました。",
+    "keywords": [
+      [
+        "cooked"
+      ],
+      [
+        "dinner"
+      ],
+      [
+        "last night"
+      ]
+    ],
+    "audio": "audio/q05.mp3"
   }
 ]

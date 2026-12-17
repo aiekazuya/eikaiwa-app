@@ -6,3 +6,4 @@
 - `questions.json` の質問・お手本・日本語訳を書き換える
 - お手本音声は音読さんで作った mp3 を `audio/` に入れ、`questions.json` の `audio` にファイル名を書く
 - 目安チェック用の必須キーワードは `keywords` に書く。`[["worked","work"],["job"]]` のように、1つの枠に言い換え（数字の 7 など）も並べられる
+- イラスト付きの問題は `image`（例 `images/q04.png`）と、必要なら `instruction`（指示文）を書く。なければ通常の質問として表示

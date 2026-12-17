@@ -20,6 +20,7 @@ header h1{font-size:17px;margin:0;font-weight:800}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
 .dots i.on{background:var(--teal)}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:22px 0}
+.pic{display:block;width:100%;max-height:32vh;object-fit:contain;border-radius:16px;background:var(--card);margin-bottom:14px}
 .label{font-size:13px;color:var(--sub);margin:0 0 4px}
 .q{font:700 clamp(26px,7.5vw,36px)/1.15 Inter,system-ui,sans-serif;margin:0}
 .ja{color:var(--sub);margin:6px 0 0}
@@ -78,7 +79,8 @@ button:disabled{opacity:.35;cursor:default}
 
   <main id="main">
     <section id="card">
-      <p class="label">質問に英語で答えてみよう</p>
+      <img class="pic" id="pic" alt="" hidden>
+      <p class="label" id="lead">質問に英語で答えてみよう</p>
       <p class="q" id="q">読み込み中…</p>
       <p class="ja" id="qja"></p>
       <div class="dots" id="dots" aria-label="進み具合" style="margin-top:12px"></div>

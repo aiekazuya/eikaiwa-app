@@ -173,6 +173,11 @@
   function render() {
     const it = items[idx];
     $('q').textContent = it.question;
+    // イラスト付きの問題：image と instruction は questions.json で指定（なければ通常の質問）
+    $('pic').hidden = !it.image;
+    if (it.image) { $('pic').src = it.image; $('pic').alt = it.image_alt || ''; }
+    else $('pic').removeAttribute('src');
+    $('lead').textContent = it.instruction || (it.image ? 'これを自分に当てはめて言ってみよう' : '質問に英語で答えてみよう');
     $('qja').textContent = it.question_ja || '';
     $('ans').textContent = it.answer;
     $('ansja').textContent = it.answer_ja || '';
